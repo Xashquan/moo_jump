@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moo Jump - Cow Jumping Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="400" height="600"></canvas>
+        <div id="gameUI">
+            <div>Score: <span id="score">0</span></div>
+            <div>High Score: <span id="highScore">0</span></div>
+        </div>
+        <div id="gameOver">
+            <h2>Game Over!</h2>
+            <p>Your Score: <span id="finalScore">0</span></p>
+            <p id="moonBonus" style="display: none; color: #FFD700;">🌙 Moon Bonus: +1000 points!</p>
+            <button id="restartBtn">Play Again</button>
+        </div>
+        <div id="instructions">
+            ⬅️➡️ Move | 🐄 Jump on clouds!
+        </div>
+        <div id="credits">
+            <div>Discord: xashquan</div>
+            <div>Twitter: drakedogger</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
