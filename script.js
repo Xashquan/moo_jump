@@ -93,89 +93,161 @@ function drawCow() {
     ctx.save();
     ctx.translate(cow.x + cow.width / 2, screenY + cow.height / 2);
     
-    // Cow head (main head shape)
-    ctx.fillStyle = '#FFFFFF';
+    // Head shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.2)';
     ctx.beginPath();
-    ctx.ellipse(0, 0, cow.width / 2, cow.height / 2, 0, 0, Math.PI * 2);
+    ctx.ellipse(2, 2, cow.width / 2, cow.height / 2, 0, 0, Math.PI * 2);
     ctx.fill();
     
-    // Cow spots on head
-    ctx.fillStyle = '#000000';
+    // Main head shape with gradient
+    const headGradient = ctx.createRadialGradient(-5, -5, 0, 0, 0, cow.width / 2);
+    headGradient.addColorStop(0, '#FFFFFF');
+    headGradient.addColorStop(1, '#F0F0F0');
+    ctx.fillStyle = headGradient;
     ctx.beginPath();
-    ctx.arc(-12, -8, 6, 0, Math.PI * 2);
-    ctx.arc(10, -5, 4, 0, Math.PI * 2);
-    ctx.arc(-8, 12, 5, 0, Math.PI * 2);
-    ctx.arc(8, 8, 3, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, cow.width / 2 - 2, cow.height / 2 - 2, 0, 0, Math.PI * 2);
     ctx.fill();
     
-    // Ears
+    // Head outline
+    ctx.strokeStyle = '#DDD';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    
+    // Cow spots (more organic shapes)
+    ctx.fillStyle = '#2C3E50';
+    ctx.beginPath();
+    // Spot 1 - top left
+    ctx.ellipse(-15, -10, 8, 6, -0.3, 0, Math.PI * 2);
+    ctx.ellipse(-10, -15, 5, 4, 0.2, 0, Math.PI * 2);
+    // Spot 2 - top right  
+    ctx.ellipse(12, -8, 6, 5, 0.4, 0, Math.PI * 2);
+    // Spot 3 - bottom left
+    ctx.ellipse(-12, 8, 7, 5, -0.1, 0, Math.PI * 2);
+    // Spot 4 - bottom right
+    ctx.ellipse(10, 12, 5, 4, 0.6, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Ears with better shape
     ctx.fillStyle = '#FFB6C1';
     ctx.beginPath();
-    ctx.ellipse(-18, -12, 8, 12, -0.3, 0, Math.PI * 2);
-    ctx.ellipse(18, -12, 8, 12, 0.3, 0, Math.PI * 2);
+    ctx.ellipse(-20, -15, 10, 14, -0.4, 0, Math.PI * 2);
+    ctx.ellipse(20, -15, 10, 14, 0.4, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Ear shadows
+    ctx.fillStyle = 'rgba(0,0,0,0.1)';
+    ctx.beginPath();
+    ctx.ellipse(-22, -12, 8, 10, -0.4, 0, Math.PI * 2);
+    ctx.ellipse(22, -12, 8, 10, 0.4, 0, Math.PI * 2);
     ctx.fill();
     
     // Inner ears
     ctx.fillStyle = '#FF69B4';
     ctx.beginPath();
-    ctx.ellipse(-18, -12, 4, 6, -0.3, 0, Math.PI * 2);
-    ctx.ellipse(18, -12, 4, 6, 0.3, 0, Math.PI * 2);
+    ctx.ellipse(-20, -15, 6, 8, -0.4, 0, Math.PI * 2);
+    ctx.ellipse(20, -15, 6, 8, 0.4, 0, Math.PI * 2);
     ctx.fill();
     
-    // Eyes
+    // Eyes with better design
     ctx.fillStyle = '#FFFFFF';
     ctx.beginPath();
-    ctx.arc(-8, -8, 6, 0, Math.PI * 2);
-    ctx.arc(8, -8, 6, 0, Math.PI * 2);
+    ctx.ellipse(-10, -10, 8, 7, 0, 0, Math.PI * 2);
+    ctx.ellipse(10, -10, 8, 7, 0, 0, Math.PI * 2);
     ctx.fill();
     
-    // Eye pupils
-    ctx.fillStyle = '#000000';
-    ctx.beginPath();
-    ctx.arc(-8, -8, 3, 0, Math.PI * 2);
-    ctx.arc(8, -8, 3, 0, Math.PI * 2);
-    ctx.fill();
-    
-    // Eye shine
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.arc(-9, -10, 1, 0, Math.PI * 2);
-    ctx.arc(7, -10, 1, 0, Math.PI * 2);
-    ctx.fill();
-    
-    // Snout
-    ctx.fillStyle = '#FFB6C1';
-    ctx.beginPath();
-    ctx.ellipse(0, 5, 12, 8, 0, 0, Math.PI * 2);
-    ctx.fill();
-    
-    // Nostrils
-    ctx.fillStyle = '#000000';
-    ctx.beginPath();
-    ctx.arc(-4, 5, 2, 0, Math.PI * 2);
-    ctx.arc(4, 5, 2, 0, Math.PI * 2);
-    ctx.fill();
-    
-    // Mouth
-    ctx.strokeStyle = '#000000';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(0, 12, 8, 0.2, Math.PI - 0.2);
+    // Eye outlines
+    ctx.strokeStyle = '#CCC';
+    ctx.lineWidth = 1;
     ctx.stroke();
     
-    // Horns
-    ctx.fillStyle = '#8B4513';
+    // Eye pupils
+    ctx.fillStyle = '#2C3E50';
     ctx.beginPath();
-    ctx.moveTo(-8, -20);
-    ctx.lineTo(-12, -28);
-    ctx.lineTo(-4, -28);
+    ctx.arc(-10, -10, 4, 0, Math.PI * 2);
+    ctx.arc(10, -10, 4, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Eye shine - bigger and better positioned
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(-12, -12, 2, 0, Math.PI * 2);
+    ctx.arc(8, -12, 2, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Smaller shine dots
+    ctx.beginPath();
+    ctx.arc(-8, -8, 1, 0, Math.PI * 2);
+    ctx.arc(12, -8, 1, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Snout with gradient
+    const snoutGradient = ctx.createLinearGradient(0, 0, 0, 15);
+    snoutGradient.addColorStop(0, '#FFB6C1');
+    snoutGradient.addColorStop(1, '#FF91A4');
+    ctx.fillStyle = snoutGradient;
+    ctx.beginPath();
+    ctx.ellipse(0, 8, 15, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Snout outline
+    ctx.strokeStyle = '#FF91A4';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    
+    // Nostrils with better shape
+    ctx.fillStyle = '#2C3E50';
+    ctx.beginPath();
+    ctx.ellipse(-5, 8, 2, 3, 0, 0, Math.PI * 2);
+    ctx.ellipse(5, 8, 2, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Mouth - cute smile
+    ctx.strokeStyle = '#2C3E50';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 16, 10, 0.1, Math.PI - 0.1);
+    ctx.stroke();
+    
+    // Horns with better design and gradient
+    const hornGradient = ctx.createLinearGradient(0, -25, 0, -35);
+    hornGradient.addColorStop(0, '#D2691E');
+    hornGradient.addColorStop(1, '#8B4513');
+    ctx.fillStyle = hornGradient;
+    
+    // Left horn
+    ctx.beginPath();
+    ctx.moveTo(-10, -22);
+    ctx.lineTo(-15, -32);
+    ctx.lineTo(-8, -35);
+    ctx.lineTo(-5, -25);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Right horn
+    ctx.beginPath();
+    ctx.moveTo(10, -22);
+    ctx.lineTo(15, -32);
+    ctx.lineTo(8, -35);
+    ctx.lineTo(5, -25);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Horn highlights
+    ctx.fillStyle = '#F4A460';
+    ctx.beginPath();
+    ctx.moveTo(-9, -23);
+    ctx.lineTo(-12, -30);
+    ctx.lineTo(-10, -31);
+    ctx.lineTo(-7, -24);
     ctx.closePath();
     ctx.fill();
     
     ctx.beginPath();
-    ctx.moveTo(8, -20);
-    ctx.lineTo(12, -28);
-    ctx.lineTo(4, -28);
+    ctx.moveTo(9, -23);
+    ctx.lineTo(12, -30);
+    ctx.lineTo(10, -31);
+    ctx.lineTo(7, -24);
     ctx.closePath();
     ctx.fill();
     
